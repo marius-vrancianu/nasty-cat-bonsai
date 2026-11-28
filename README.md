@@ -123,8 +123,5 @@ readable versions.
 ## Still to do before launch
 
 - [x] Deploy the comments worker and paste its URL into `src/_data/site.js` — done
-- [ ] Replace the sample posts in `src/posts/` with real ones — delete the
-      two sample `.md` files (their missing images go with them). Any test
-      comments on them trigger the worker's "post deleted" email within one
-      to two weeks; answer **Delete now**. GUIDE §3.7.
+- [x] Replace the sample posts in `src/posts/` with real ones — done
 - [x] Rewrite `src/about.md` — done
