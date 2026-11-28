@@ -3,6 +3,7 @@ title: "Why “Nasty Cat”?"
 date: 2026-11-28
 excerpt: We adopted the furry devil back in 2024 from the local vet and, ever since, our bonsai trees and houseplants have had to suffer some of his mishaps.
 thumb: blog/why-nasty-cat-thumb.jpg
+thumbAlt: "Ukiyo-e woodblock-style illustration of a fluffy black-and-white cat draped across the top edge of a wooden shelf in front of a shoji screen"
 tags: [the-cat]
 ---
 I’m mainly posting this to avoid an empty blog section at the website’s launch.

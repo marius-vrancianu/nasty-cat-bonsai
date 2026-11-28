@@ -449,7 +449,7 @@ export default function (eleventyConfig) {
   // the deployed base (site.url, which includes the path prefix) — the
   // feed's HTML never passes through HtmlBasePlugin. "//host" is left alone.
   const absolute = (url, base) => (/^\/(?!\/)/.test(url) ? base + url : url);
-  eleventyConfig.addFilter("absoluteHtml", (html, base) =>
+  const absoluteHtml = (html, base) =>
     String(html)
       .replace(/(href|src)="\/(?!\/)/g, `$1="${base}/`)
       .replace(/srcset="([^"]*)"/g, (m, list) =>
@@ -457,20 +457,20 @@ export default function (eleventyConfig) {
           .split(",")
           .map((c) => c.trim().replace(/^\S+/, (url) => absolute(url, base)))
           .join(", ")}"`
-      )
-  );
+      );
+  eleventyConfig.addFilter("absoluteHtml", absoluteHtml);
 
-  /* A photo in a post or on the About page:
-       {% cdnimg "blog/repot-01.webp", "Roots after combing out", "Optional caption" %}
+  /* Shared figure markup for in-post/About photos (`cdnimg`, lazy) and a
+     post's lead thumbnail (`postCover`, eager since it sits above the fold).
      The caption may contain markup (it comes from the site's own source). */
-  eleventyConfig.addAsyncShortcode("cdnimg", async function (file, alt, caption) {
+  async function postFigure(file, alt, caption, { eager = false, cls = "post-figure" } = {}) {
     const img = await cdnImg({
       file,
       widths: FIGURE_WIDTHS,
       sizes: FIGURE_SIZES,
       quality: FIGURE_QUALITY,
       alt: esc(alt),
-      attrs: ` loading="lazy"`,
+      attrs: eager ? ` fetchpriority="high"` : ` loading="lazy"`,
       strict: false,
     });
     /* The frame takes the photo's own shape (from the largest copy cut), at the
@@ -478,11 +478,31 @@ export default function (eleventyConfig) {
        nebari. */
     const ratio =
       img.width && img.height ? `${img.width} / ${img.height}` : UNKNOWN_RATIO;
-    const cap = caption ? `<figcaption>${caption}</figcaption>` : "";
-    return `<figure class="post-figure">
-  ${frame({ style: `aspect-ratio: ${ratio}`, img, file })}
-  ${cap}
-</figure>`;
+    const cap = caption ? `\n  <figcaption>${caption}</figcaption>` : "";
+    return `<figure class="${cls}">\n  ${frame({ style: `aspect-ratio: ${ratio}`, img, file })}${cap}\n</figure>`;
+  }
+
+  /* A photo in a post or on the About page:
+       {% cdnimg "blog/repot-01.webp", "Roots after combing out", "Optional caption" %} */
+  eleventyConfig.addAsyncShortcode("cdnimg", (file, alt, caption) =>
+    postFigure(file, alt, caption)
+  );
+
+  /* A post's lead thumbnail shown below its title/tags (uncropped, eager):
+       {% postCover thumb, thumbAlt, thumbCaption %} */
+  eleventyConfig.addAsyncShortcode("postCover", (file, alt, caption) =>
+    postFigure(file, alt, caption, { eager: true, cls: "post-figure post-cover" })
+  );
+
+  /* Same lead thumbnail for the Atom feed (absolute URLs, auto-escaped by
+     Nunjucks inside <content type="html">). */
+  eleventyConfig.addAsyncFilter("feedCover", async (data, base) => {
+    if (!data || !data.thumb || data.showThumb === false) return "";
+    const html = await postFigure(data.thumb, data.thumbAlt || "", data.thumbCaption, {
+      eager: false,
+      cls: "post-figure post-cover",
+    });
+    return absoluteHtml(html, base) + "\n";
   });
 
   /* A post card's thumbnail on the blog index, frame and link included:

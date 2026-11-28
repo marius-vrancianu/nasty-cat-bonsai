@@ -378,10 +378,19 @@ a clicked tag combine: "posts tagged *repotting* that mention *akadama*".
 
 ### 3.3 Thumbnails
 
-`thumb:` is the small image on the blog index card. Upload it to
-`bonsai-images/blog/` (move B), ideally landscape (the card crops to 4:3),
-then reference it as above. If you omit `thumb:`, the card shows the
-striped placeholder pattern — fine while drafting.
+`thumb:` is both the small image on the blog index card (cropped to 4:3) and
+the lead image shown at the top of the post itself, right below the title and
+tags (uncropped, at full column width). Upload it to `bonsai-images/blog/`
+(move B), ideally landscape, then reference it in front matter. If you omit
+`thumb:`, the card shows the striped placeholder pattern — fine while drafting.
+
+Optional front-matter fields for the lead image:
+
+- `thumbAlt:` — screen-reader description of the image (optional).
+- `thumbCaption:` — caption printed under the lead image inside the post (optional).
+- `showThumb: false` — keeps `thumb:` on the blog index card and share preview,
+  but hides it inside the post (handy if the thumbnail is already one of the
+  photos in the article body).
 
 **Upload it at full size.** You used to want to shrink these by hand; you
 don't any more. The deploy cuts blog images down the same way it cuts

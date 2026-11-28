@@ -21,7 +21,7 @@ eleventyExcludeFromCollections: true
     {%- for t in post.data.tags | displayTags %}
     <category term="{{ t }}"/>
     {%- endfor %}
-    <content type="html">{{ post.templateContent | absoluteHtml(site.url) }}</content>
+    <content type="html">{{ post.data | feedCover(site.url) }}{{ post.templateContent | absoluteHtml(site.url) }}</content>
   </entry>
   {%- endfor %}
 </feed>

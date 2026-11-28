@@ -19,6 +19,9 @@ layout: layouts/base.njk
         {%- endfor %}
       </div>
       {%- endif %}
+      {%- if thumb and showThumb !== false %}
+      {% postCover thumb, thumbAlt or "", thumbCaption %}
+      {%- endif %}
       {{ content | safe }}
 
       {# Comments: our own worker (comments-worker/), switched on by
