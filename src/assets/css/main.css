@@ -1119,7 +1119,6 @@ a { color: inherit; }
 .video-embed {
   aspect-ratio: 16 / 9;
   margin: 32px 0;
-  border: 1px solid var(--hairline);
 }
 
 .video-embed iframe {
@@ -1332,7 +1331,6 @@ a { color: inherit; }
 .cdn-frame {
   position: relative;
   width: 100%;
-  border: 1px solid var(--hairline);
   background-image: repeating-linear-gradient(
     135deg,
     var(--olive) 0px, var(--olive) 2px,
