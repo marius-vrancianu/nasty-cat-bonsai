@@ -13,7 +13,7 @@ permalink: /about/
 
 I don’t recall the exact trigger (likely *The Karate Kid* + a little tree I saw in a flower shop), but one Google search for “bonsai” and 24 straight hours spent on Walter Pall’s Bonsai Gallery<sup id="fnref-1"><a href="#fn-1" class="footnote-ref" aria-label="Footnote 1">1</a></sup> meant my life would never be the same again.
 
-I was a teenager at the time—16 years old and still in high school. Since then (writing in 2026), I’ve lived in 4 cities, 11 homes, and worked around 9 jobs. Frequent changes aren’t really ideal for training bonsai trees, so I picked up a few habits that still follow me around.
+I was a teenager at the time, 16 years old and still in high school. Since then (writing in 2026), I’ve lived in 4 cities, 11 homes, and worked around 9 jobs. Frequent changes aren’t really ideal for training bonsai trees, so I picked up a few habits that still follow me around.
 
 Lack of space was often a problem, so I needed to be able to easily pack up the trees and move them, meaning they had to stay rather small. No *chumono* or larger sizes for me! Most of the time, I couldn’t provide an outdoor space for cold overwintering, which forced me to experiment almost exclusively with species that tolerate indoor conditions. I was limited to a few commercial heat-loving tropicals and arid or desert species that could thrive in the low-humidity air of communist-era apartments. *Shitō*, *mame*, and *shohin* sizes became my defaults, with only one or two outliers.
 
