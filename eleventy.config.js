@@ -62,10 +62,10 @@ const EAGER_CARDS = 4;
 const POST_THUMB_WIDTHS = [200, 400, 600, 900];
 const POST_THUMB_SIZES = "(max-width: 520px) 92vw, 200px";
 
-/* A figure in a post: up to the 1360px text column, seen at about its own
+/* A figure in a post: up to the 1190px text column, seen at about its own
    size, so a taller ladder and a little more quality. */
-const FIGURE_WIDTHS = [400, 680, 1020, 1360, 1600, 1800];
-const FIGURE_SIZES = "(max-width: 1472px) 92vw, 1360px";
+const FIGURE_WIDTHS = [400, 680, 1020, 1190, 1600, 1800];
+const FIGURE_SIZES = "(max-width: 1302px) 92vw, 1190px";
 const FIGURE_QUALITY = 80;
 
 /* ---- Lightbox copies -------------------------------------------------------
