@@ -40,7 +40,7 @@
      zoom. 1px is the fallback. */
   --device-px: 1px;
   --font: "Proza Libre", Georgia, serif;
-  --measure: 680px;          /* comfortable reading width */
+  --measure: 1360px;         /* text and figure column width */
   --pad-x: clamp(20px, 5vw, 56px);
 }
 
