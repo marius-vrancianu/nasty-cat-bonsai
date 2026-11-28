@@ -19,7 +19,7 @@ Lack of space was often a problem, so I needed to be able to easily pack up the 
 
 Back in May 2024, we moved to the countryside on the outskirts of a major city in northeastern Romania. This finally allowed me to work with temperate species again, starting with some local collected broadleafs of… decent sizes.
 
-{% cdnimg "blog/about-18-to-34.jpg", "Side-by-side photos of Marius at 18 and 34, both wearing plaid shirts and wiring a collected privet bonsai", "Left: 18-year-old me trying to fix a wire on a collected privet. Right: 34-year-old me trying to fix a wire on a collected privet. Sadly, not the same privet (nor even the same shirt), but old habits do die hard." %}
+{% cdnimg "blog/about-18-to-34.jpg", "Side-by-side photos of Marius at 18 and 34, both wearing plaid shirts and wiring a collected privet bonsai", "Left: 18-year-old me trying to fix a wire on a collected privet.<br>Right: 34-year-old me trying to fix a wire on a collected privet.<br>Sadly, not the same privet (nor even the same shirt), but old habits do die hard." %}
 
 I started experimenting and finding my way around conifers too, with a few junipers and a very challenging spruce recently joining my collection. We’ll see where this goes, but so far, it looks like my sweet spot for extra-mini sizes and arid species is here to stay.
 
@@ -31,7 +31,7 @@ So thanks for stopping by!
 
 <section class="footnotes" aria-label="Footnotes">
   <ol>
-    <li id="fn-1">Website no longer online, but available via Wayback Machine <a href="https://web.archive.org/web/20111107151255/http://walter-pall.de/00gallery/index.html" rel="noopener">here</a>. <a href="#fnref-1" class="footnote-backref" aria-label="Back to text">&#8617;&#xFE0E;</a></li>
+    <li id="fn-1">Website no longer online, but available via Wayback Machine <a href="https://web.archive.org/web/20111107151255/http://walter-pall.de/00gallery/index.html" target="_blank" rel="noopener">here</a>. <a href="#fnref-1" class="footnote-backref" aria-label="Back to text">&#8617;&#xFE0E;</a></li>
   </ol>
 </section>
 
