@@ -1386,7 +1386,7 @@ a { color: inherit; }
    Blog index
    ========================================================================== */
 .blog-index {
-  max-width: 820px;
+  max-width: var(--measure);
   margin: 0 auto;
 }
 
