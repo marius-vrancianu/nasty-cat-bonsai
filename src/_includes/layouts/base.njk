@@ -22,7 +22,8 @@
       value when the visitor toggles dark mode (values mirror --washi). #}
   <meta name="theme-color" content="#e3dbca">
   <title>{% if title %}{{ title }} — {{ site.name }}{% else %}{{ site.name }}{% endif %}</title>
-  <meta name="description" content="{{ description or site.description }}">
+  <meta name="description" content="{{ description or excerpt or site.description }}">
+  <meta name="google-site-verification" content="c_5rEV2Q6GliBi_Z4F3nkLfoKNAV-H1WaClijP-nVGs">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   {#- Share-preview cards (Open Graph + Twitter). Posts use a copy of their
       thumb and their excerpt (ogImage shortcode); other pages use the hero and
