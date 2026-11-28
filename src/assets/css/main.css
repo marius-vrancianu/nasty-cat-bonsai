@@ -1081,10 +1081,44 @@ a { color: inherit; }
   line-height: 1.5;
 }
 
+.prose sup,
+.post sup {
+  line-height: 0;
+  font-size: 0.72em;
+  vertical-align: super;
+}
+
+.footnote-ref {
+  text-decoration: none;
+  padding: 0 2px;
+}
+
+.footnotes {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--olive);
+}
+
+.footnotes ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.footnotes li {
+  margin: 0 0 8px;
+}
+
+.footnote-backref {
+  text-decoration: none;
+  margin-left: 4px;
+}
+
 .video-embed {
   aspect-ratio: 16 / 9;
   margin: 32px 0;
-  border: 1px solid var(--hairline);
 }
 
 .video-embed iframe {
@@ -1297,7 +1331,6 @@ a { color: inherit; }
 .cdn-frame {
   position: relative;
   width: 100%;
-  border: 1px solid var(--hairline);
   background-image: repeating-linear-gradient(
     135deg,
     var(--olive) 0px, var(--olive) 2px,
