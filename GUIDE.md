@@ -681,11 +681,10 @@ and keeps the red katakana from smearing at its edges.
 
 **Important:** the homepage geometry (the mat/stroke and the position of
 the nav) is computed from this image's exact proportions (1134×1286, ratio
-0.8818; `hero-dark.*` matches at 902×1024). A same-proportioned image drops
-right in; a different shape needs three constants updated in `main.css`
-(search for `0.8818` — the comments there show the math) and the
-`width`/`height`/`sizes` values on the homepage `<picture>` in
-`src/index.njk`.
+0.8818). A same-proportioned image drops right in; a different shape needs
+three constants updated in `main.css` (search for `0.8818` — the comments
+there show the math) and the `width`/`height`/`sizes` values on the homepage
+`<picture>` in `src/index.njk`.
 
 ### 6.6 Theme toggle
 
