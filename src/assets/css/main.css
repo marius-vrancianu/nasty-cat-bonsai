@@ -562,6 +562,13 @@ a { color: inherit; }
   display: block;
 }
 
+/* Theme-switched hero: light by default, night artwork in dark theme. Toggling
+   on the <img> rather than <picture> keeps <picture> on display: contents at
+   all times. */
+.home-hero-dark { display: none; }
+:root[data-theme="dark"] .home-hero-light { display: none; }
+:root[data-theme="dark"] .home-hero-dark { display: block; }
+
 /* The nav starts at the framed hero's right edge (89.14dvh, one stroke past
    the picture). The links (.home-links) and the social row share that left
    edge; the links start at the image's top, the row sits at its bottom. */

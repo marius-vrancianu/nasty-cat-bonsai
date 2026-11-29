@@ -658,15 +658,17 @@ deploy. Homepage and all footers update together.
 
 ### 6.5 Changing the homepage hero image
 
-The hero is served as **five files** in `src/assets/img/`: the original
-`hero.jpg` plus four compressed copies the browser prefers when it can
-(`hero.avif`, `hero.webp`, and 800px-wide `hero-800.avif` /
-`hero-800.webp` for phones). To swap the hero, replace **all five** (move
-B into `src/assets/img/`, same names — GitHub will overwrite). Make the
-compressed copies for free at <https://squoosh.app>: drag the new image
-in, export once as AVIF (quality ~60) and once as WebP (quality ~80),
-then repeat with the width resized to 800 px. Replacing only `hero.jpg`
-would leave most visitors seeing the old picture.
+The homepage uses two hero sets in `src/assets/img/` — `hero.*` in the light
+theme and `hero-dark.*` in the dark theme — each served as **five files**:
+the JPEG fallback (`hero.jpg` / `hero-dark.jpg`) plus four compressed copies
+the browser prefers when it can (`.avif`, `.webp`, and 800px-wide
+`-800.avif` / `-800.webp` for phones). To swap either hero, replace **all
+five** files in its set (move B into `src/assets/img/`, same names — GitHub
+will overwrite). Make the compressed copies for free at
+<https://squoosh.app>: drag the new image in, export once as AVIF (quality
+~60) and once as WebP (quality ~80), then repeat with the width resized to
+800 px. Replacing only the `.jpg` would leave most visitors seeing the old
+picture.
 
 **Export `hero.jpg` itself at quality ~86, not at maximum.** Almost no
 browser ever fetches it — they all take the AVIF or WebP above — but it
@@ -678,11 +680,12 @@ now, with the title lettering pixel-for-pixel the same. In Squoosh, tick
 and keeps the red katakana from smearing at its edges.
 
 **Important:** the homepage geometry (the mat/stroke and the position of
-the nav) is computed from this image's exact proportions (1134×1286). A
-same-proportioned image drops right in; a different shape needs three
-constants updated in `main.css` (search for `0.8818` — the comments there
-show the math) and the `width`/`height`/`sizes` values on the homepage
-`<picture>` in `src/index.njk`.
+the nav) is computed from this image's exact proportions (1134×1286, ratio
+0.8818; `hero-dark.*` matches at 902×1024). A same-proportioned image drops
+right in; a different shape needs three constants updated in `main.css`
+(search for `0.8818` — the comments there show the math) and the
+`width`/`height`/`sizes` values on the homepage `<picture>` in
+`src/index.njk`.
 
 ### 6.6 Theme toggle
 

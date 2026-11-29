@@ -12,7 +12,10 @@ bodyClass: home-body
   {% include "partials/hills.njk" %}
   {# AVIF → WebP → JPEG. Phones (hero at ~100vw ≈ 390-430 CSS px) get the
       800px files. Desktop `sizes`: the image is 91.9dvh tall (.hero-frame) ×
-      1134/1286 wide ≈ 81vh. #}
+      1134/1286 wide ≈ 81vh. Both themes ship their own <picture>; CSS swaps
+      which <img> is shown based on data-theme="dark" (set in <head> before
+      first paint, so returning dark-theme visitors never flash the day hero).
+      The night image is lazy so light-theme visits do not download it. #}
   <div class="hero-frame">
     <picture>
       <source type="image/avif"
@@ -21,9 +24,20 @@ bodyClass: home-body
       <source type="image/webp"
               srcset="/assets/img/hero-800.webp 800w, /assets/img/hero.webp 1134w"
               sizes="(max-width: 767px) 100vw, 81vh">
-      <img class="home-hero" src="/assets/img/hero.jpg"
+      <img class="home-hero home-hero-light" src="/assets/img/hero.jpg"
            width="1134" height="1286" fetchpriority="high"
            alt="Ukiyo-e style illustration of a cat perched above a knocked-over red maple bonsai, with the artist's name in katakana">
+    </picture>
+    <picture>
+      <source type="image/avif"
+              srcset="/assets/img/hero-dark-800.avif 800w, /assets/img/hero-dark.avif 902w"
+              sizes="(max-width: 767px) 100vw, 81vh">
+      <source type="image/webp"
+              srcset="/assets/img/hero-dark-800.webp 800w, /assets/img/hero-dark.webp 902w"
+              sizes="(max-width: 767px) 100vw, 81vh">
+      <img class="home-hero home-hero-dark" src="/assets/img/hero-dark.jpg"
+           width="902" height="1024" loading="lazy"
+           alt="Ukiyo-e style illustration of a cat perched above a knocked-over red maple bonsai under a starry night sky, with the artist's name in katakana">
     </picture>
   </div>
   <nav class="home-nav" aria-label="Main">

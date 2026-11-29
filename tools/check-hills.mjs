@@ -110,8 +110,18 @@ const readLayout = () => {
     blog: R(".home-links > a:nth-child(2)"),
     /* The wide layout's menu is the top third of the PHOTOGRAPH — not of the
        frame, not of the window — and everything about the words is solved
-       from that, so it is the one figure worth asserting directly. */
-    heroImg: R(".home-hero"),
+       from that, so it is the one figure worth asserting directly. Pick the
+       currently shown hero (light or dark). */
+    heroImg: (() => {
+      const e = [...document.querySelectorAll(".home-hero")]
+        .find((el) => el.getClientRects().length);
+      if (!e) return null;
+      const q = e.getBoundingClientRect();
+      return { top: q.top + scrollY, bottom: q.bottom + scrollY, left: q.left, right: q.right,
+               width: q.width, height: q.height,
+               isDark: e.classList.contains("home-hero-dark"),
+               loaded: e.complete && e.naturalWidth > 0 };
+    })(),
     /* The gate, and the two words it is placed against: the widest one's
        right edge in the wide layout (the gap starts there), its left edge in
        the narrow one (the gate must stop short of it). */
@@ -327,6 +337,10 @@ async function main() {
         `${L.navReach.filter((r) => !r.off).length} of ${L.navReach.length} on screen`);
       rule(tag, theme, "the footer row is all one colour at rest",
         new Set(L.socialColors).size === 1, L.socialColors.join(" "));
+      rule(tag, theme, "the active theme shows its matching hero image",
+        !!L.heroImg && L.heroImg.loaded && L.heroImg.isDark === (theme === "dark"),
+        L.heroImg ? `${L.heroImg.isDark ? "dark" : "light"} hero, loaded=${L.heroImg.loaded}`
+                  : "no visible hero");
 
       const bandH = L.band.bottom - L.band.top;
 
@@ -681,12 +695,17 @@ async function main() {
             saved: (() => { try { return localStorage.getItem("theme"); }
                             catch { return null; } })(),
             label: document.querySelector(".orb").getAttribute("aria-label"),
+            darkHeroShown: !!document.querySelector(".home-hero-dark")?.getClientRects().length,
+            lightHeroShown: !!document.querySelector(".home-hero-light")?.getClientRects().length,
           }));
           const want = theme === "dark" ? "light" : "dark";
           rule(tag, theme, "pressing the orb turns the theme over and remembers it",
             after.theme === want && after.saved === want &&
-            after.label === `Switch to ${want === "dark" ? "light" : "dark"} theme`,
-            `${theme} -> ${after.theme} (saved ${after.saved}), now "${after.label}"`);
+            after.label === `Switch to ${want === "dark" ? "light" : "dark"} theme` &&
+            after.darkHeroShown === (want === "dark") &&
+            after.lightHeroShown === (want === "light"),
+            `${theme} -> ${after.theme} (saved ${after.saved}), now "${after.label}", ` +
+            `hero=${after.darkHeroShown ? "dark" : "light"}`);
         } else if (!QUIET) {
           console.log(`  ${tag} ${theme}: the orb's centre is off screen — not pressed`);
         }
